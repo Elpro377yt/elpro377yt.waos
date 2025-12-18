@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual | HTML desde Cero</title>
+
+<style>
+:root{
+  --primario:#0f172a;
+  --secundario:#2563eb;
+  --fondo:#f1f5f9;
+  --blanco:#ffffff;
+  --gris:#475569;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:var(--fondo);color:var(--gris);}
+header{background:linear-gradient(135deg,var(--primario),var(--secundario));color:var(--blanco);padding:60px 20px;text-align:center;}
+header h1{font-size:3rem;}
+header p{margin-top:20px;font-size:1.2rem;max-width:1000px;margin-inline:auto;}
+nav{position:sticky;top:0;z-index:10;background:var(--blanco);display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:18px;box-shadow:0 6px 15px rgba(0,0,0,.1);} 
+nav a{text-decoration:none;color:var(--primario);font-weight:600;padding:10px 18px;border-radius:12px;} 
+nav a:hover,nav a.active{background:var(--secundario);color:#fff;} 
+main{max-width:1500px;margin:50px auto;padding:25px;} 
+section{display:none;background:#fff;padding:60px;border-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.1);animation:fade .4s;} 
+section.active{display:block;} 
+section h2{color:var(--secundario);margin-bottom:25px;font-size:2.2rem;} 
+section h3{margin-top:35px;color:var(--primario);font-size:1.4rem;} 
+section p{margin-bottom:18px;line-height:2;} 
+ul{margin-left:30px;margin-bottom:20px;} 
+code{display:block;background:#020617;color:#e5e7eb;padding:28px;border-radius:18px;margin:20px 0;overflow-x:auto;font-size:.95rem;} 
+footer{background:#020617;color:#9ca3af;text-align:center;padding:40px;margin-top:70px;} 
+@keyframes fade{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Manual de HTML</h1>
+<p>Guía completa, detallada y explicativa para aprender HTML desde cero, comprender cómo funciona una página web, cómo se estructura, cómo se insertan recursos multimedia y cómo se publica correctamente en Internet.</p>
+</header>
+
+<nav>
+<a href="#" class="active" onclick="m('inicio',this)">Inicio</a>
+<a href="#" onclick="m('conceptos',this)">Conceptos</a>
+<a href="#" onclick="m('html',this)">HTML</a>
+<a href="#" onclick="m('estructura',this)">Estructura</a>
+<a href="#" onclick="m('etiquetas',this)">Etiquetas</a>
+<a href="#" onclick="m('carpetas',this)">Carpetas</a>
+<a href="#" onclick="m('multimedia',this)">Multimedia</a>
+<a href="#" onclick="m('ejemplos',this)">Ejemplos</a>
+<a href="#" onclick="m('publicar',this)">Publicar</a>
+<a href="#" onclick="m('buenas',this)">Buenas prácticas</a>
+<a href="#" onclick="m('errores',this)">Errores</a>
+<a href="#" onclick="m('glosario',this)">Glosario</a>
+<a href="#" onclick="m('redes',this)">Mis redes</a>
+<a href="#" onclick="m('conclusion',this)">Conclusión</a>
+</nav>
+
+<main>
+
+<section id="inicio" class="active">
+<h2>Introducción</h2>
+<p>Este manual fue creado como un documento académico extenso, cuyo objetivo es explicar HTML de manera clara, profunda y progresiva. Está diseñado para estudiantes que comienzan desde cero y necesitan entender no solo el código, sino también el porqué de cada elemento.</p>
+<p>A diferencia de tutoriales cortos, este manual desarrolla cada concepto con detalle, ejemplos reales y explicaciones completas.</p>
+<ul>
+<li>Documento largo y formal</li>
+<li>Explicaciones paso a paso</li>
+<li>Ejemplos funcionales</li>
+<li>Enfoque educativo</li>
+</ul>
+<p><strong>Manual completo en PDF:</strong> <a href="Manual_HTML_Extendido.pdf" download>Descargar PDF</a></p>
+</section>
+
+<section id="conceptos">
+<h2>Conceptos Fundamentales de la Web</h2>
+<p>Antes de escribir código HTML, es importante comprender cómo funciona la web. Internet está compuesto por millones de computadoras conectadas entre sí que se comunican mediante protocolos.</p>
+<p>Un sitio web se almacena en un servidor y es solicitado por un navegador mediante una URL.</p>
+<h3>Elementos básicos</h3>
+<ul>
+<li>Navegador: programa que interpreta HTML</li>
+<li>Servidor: computadora que almacena el sitio</li>
+<li>Cliente: usuario que accede a la página</li>
+<li>URL: dirección web</li>
+</ul>
+</section>
+
+<section id="html">
+<h2>¿Qué es HTML?</h2>
+<p>HTML (HyperText Markup Language) es el lenguaje estándar utilizado para crear la estructura de las páginas web.</p>
+<p>HTML no es un lenguaje de programación, sino un lenguaje de marcado. Esto significa que se utiliza para describir contenido mediante etiquetas.</p>
+<h3>Funciones principales</h3>
+<ul>
+<li>Definir títulos y párrafos</li>
+<li>Insertar imágenes y videos</li>
+<li>Crear enlaces</li>
+<li>Organizar el contenido</li>
+</ul>
+</section>
+
+<section id="estructura">
+<h2>Estructura completa de un documento HTML</h2>
+<p>Toda página HTML debe seguir una estructura lógica que permita al navegador interpretar correctamente el contenido.</p>
+<code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Mi página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Contenido&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code>
+<p>El head contiene información técnica y el body el contenido visible.</p>
+</section>
+
+<section id="etiquetas">
+<h2>Etiquetas HTML</h2>
+<p>Las etiquetas son instrucciones que indican al navegador cómo mostrar el contenido.</p>
+<ul>
+<li>&lt;h1&gt; a &lt;h6&gt;: títulos</li>
+<li>&lt;p&gt;: párrafos</li>
+<li>&lt;a&gt;: enlaces</li>
+<li>&lt;img&gt;: imágenes</li>
+<li>&lt;video&gt;: videos</li>
+</ul>
+</section>
+
+<section id="carpetas">
+<h2>Organización de carpetas</h2>
+<p>Una estructura ordenada facilita el mantenimiento del sitio.</p>
+<code>proyecto_web/
+│ index.html
+│ css/
+│   estilos.css
+│ imagenes/
+│   foto.jpg
+│ videos/
+│   video.mp4</code>
+</section>
+
+<section id="multimedia">
+<h2>Contenido Multimedia</h2>
+<p>HTML permite integrar imágenes, audio y video para enriquecer la experiencia del usuario.</p>
+<h3>Importancia</h3>
+<ul>
+<li>Mejora la comprensión</li>
+<li>Aumenta el interés visual</li>
+<li>Refuerza el mensaje</li>
+</ul>
+</section>
+
+<section id="ejemplos">
+<h2>Ejemplos detallados</h2>
+<p>Los siguientes ejemplos deben colocarse dentro del &lt;body&gt;.</p>
+<h3>Texto</h3>
+<code>&lt;h1&gt;Bienvenido&lt;/h1&gt;
+&lt;p&gt;Este es un texto de ejemplo.&lt;/p&gt;</code>
+<h3>Imagen</h3>
+<code>&lt;img src="imagenes/foto.jpg" alt="Descripción" width="400"&gt;</code>
+<h3>Video</h3>
+<code>&lt;video controls width="500"&gt;
+  &lt;source src="videos/video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code>
+</section>
+
+<section id="publicar">
+<h2>Publicar una página web</h2>
+<p>Publicar una página web consiste en subir los archivos a un servidor web para que estén disponibles en Internet.</p>
+<ul>
+<li>Archivo principal: index.html</li>
+<li>Rutas correctas</li>
+<li>Verificación final</li>
+</ul>
+</section>
+
+<section id="buenas">
+<h2>Buenas prácticas</h2>
+<ul>
+<li>Usar nombres claros</li>
+<li>Comentar el código</li>
+<li>Probar en distintos navegadores</li>
+<li>Mantener orden</li>
+</ul>
+</section>
+
+<section id="errores">
+<h2>Errores comunes</h2>
+<ul>
+<li>Etiquetas sin cerrar</li>
+<li>Rutas incorrectas</li>
+<li>Archivos faltantes</li>
+</ul>
+</section>
+
+<section id="glosario">
+<h2>Glosario</h2>
+<ul>
+<li><strong>HTML:</strong> Lenguaje de marcado</li>
+<li><strong>Servidor:</strong> Computadora que aloja sitios</li>
+<li><strong>Etiqueta:</strong> Instrucción HTML</li>
+</ul>
+</section>
+
+<section id="redes">
+<h2>Mis redes sociales</h2>
+<ul>
+<li><a href="https://www.instagram.com/elpro377yt?igsh=YnJ3b2UyZGcwZTE0" target="_blank" rel="noopener noreferrer">
+  Instagram: @elpro377yt
+</a>
+</li>
+<li><a href="https://www.tiktok.com/@elpro377yt?_r=1&_t=ZS-92KjXMg1luT"
+   target="_blank"
+   rel="noopener noreferrer">
+  TikTok: @elpro377yt
+</a>
+</li>
+<li><a href="https://youtube.com/@elpro377yt?si=TG7Jaq_01JPAOvXT"
+   target="_blank"
+   rel="noopener noreferrer">
+  YouTube: @elpro377yt
+</a>
+</li>
+</ul>
+</section>
+
+<section id="conclusion">
+<h2>Conclusión</h2>
+<p>HTML es la base del desarrollo web. Comprenderlo permite avanzar hacia tecnologías más complejas.</p>
+<p>Este manual ofrece una explicación extensa y sólida para iniciar en el mundo web.</p>
+</section>
+
+</main>
+
+<footer>
+<p>Manual de HTML · Cbtis29 · 2025</p>
+</footer>
+
+<script>
+function m(id,l){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));l.classList.add('active');}
+</script>
+</body>
+</html>
